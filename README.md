@@ -56,7 +56,10 @@ unhappy). Prämien and Gewinnspiele are dropped.
 
 `.github/workflows/weekly.yml` runs Mondays 04:40 UTC on GitHub Actions and
 deploys `web/index.html` straight to GitHub Pages (`actions/deploy-pages`), so
-nothing generated is ever committed. Images are cached between runs.
+the page itself is never committed. Each run does commit `STAND.md` (week,
+counts per source): GitHub disables scheduled workflows in public repos after
+60 days without repository activity, and a Pages deploy does not count.
+Images are cached between runs.
 
 Baseline (KW 41/2026): ~225 raw entries → ~88 running campaigns, about half
 of them 100 % refunds. A source dropping to 0 in the run summary means its
